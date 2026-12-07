@@ -1,45 +1,45 @@
 const projects = [
   {
-    slug: "anna-style", featured: true, category: "Школа стиля",
+    slug: "anna-style", category: "Школа стиля",
     title: "Анна Важенина",
     description: "Сайт стилиста и эксперта по личному бренду. Программа школы, индивидуальные консультации и женское сообщество собраны на одной странице."
-  },
-  {
-    slug: "tomsk-cottage", featured: true, category: "Аренда и отдых",
-    title: "Коттедж под Томском",
-    description: "Лендинг для аренды коттеджа. Показывает дом, тёплый бассейн и площадку для мероприятий, чтобы гости могли оценить место перед бронированием."
-  },
-  {
-    slug: "kristina-gorbunova", featured: true, category: "Музыка и UGC",
-    title: "Кристина Горбунова",
-    description: "Онлайн-визитка певицы и создательницы контента. Объединяет музыку, личный блог, UGC-портфолио и контакты для сотрудничества."
-  },
-  {
-    slug: "gayane-margaryan", featured: true, category: "Наставничество",
-    title: "Гаяне Маргарян",
-    description: "Персональный сайт бизнес-наставника. Представляет Гаяне и её подход к работе с предпринимателями."
-  },
-  {
-    slug: "nataliya-site", featured: true, category: "Персональный сайт",
-    title: "Наталья Щёголева",
-    description: "Сайт для трёх направлений работы: консультаций, фотографии и вокала для детей. Каждому направлению выделили свой раздел."
-  },
-  {
-    slug: "halve-menu", featured: true, category: "Онлайн-меню",
-    title: "Halve",
-    description: "Цифровое меню с отдельным экраном приветствия и навигацией по категориям."
   },
   {
     slug: "margo-avanesyan", category: "Персональный сайт",
     title: "Марго Аванесян",
     description: "Страница специалиста по диагностике личности. Знакомит посетителей с Марго и её работой."
+  },
+  {
+    slug: "kristina-gorbunova", category: "Музыка и UGC",
+    title: "Кристина Горбунова",
+    description: "Онлайн-визитка певицы и создательницы контента. Объединяет музыку, личный блог, UGC-портфолио и контакты для сотрудничества."
+  },
+  {
+    slug: "gayane-margaryan", category: "Наставничество",
+    title: "Гаяне Маргарян",
+    description: "Персональный сайт бизнес-наставника. Представляет Гаяне и её подход к работе с предпринимателями."
+  },
+  {
+    slug: "nataliya-site", category: "Персональный сайт",
+    title: "Наталья Щёголева",
+    description: "Сайт для трёх направлений работы: консультаций, фотографии и вокала для детей. Каждому направлению выделили свой раздел."
+  },
+  {
+    slug: "tomsk-cottage", category: "Аренда и отдых",
+    title: "Коттедж под Томском",
+    description: "Лендинг для аренды коттеджа. Показывает дом, тёплый бассейн и площадку для мероприятий, чтобы гости могли оценить место перед бронированием."
+  },
+  {
+    slug: "halve-menu", section: "menus", category: "Онлайн-меню",
+    title: "Halve",
+    description: "Цифровое меню с отдельным экраном приветствия и навигацией по категориям."
   }
 ];
 
 const pagesBase = "https://admin-discord.github.io/";
 const template = document.querySelector("#project");
 const featured = document.querySelector("#featured");
-const additional = document.querySelector("#additional");
+const menus = document.querySelector("#menu-projects");
 
 for (const [index, project] of projects.entries()) {
   const card = template.content.cloneNode(true);
@@ -61,13 +61,9 @@ for (const [index, project] of projects.entries()) {
   preview.href = url.href;
   link.href = url.href;
   link.setAttribute("aria-label", "Открыть сайт «" + project.title + "»");
-  (project.featured ? featured : additional).append(card);
+  (project.section === "menus" ? menus : featured).append(card);
 }
 
-document.querySelector("#more").hidden = !additional.children.length;
 const contact = document.querySelector("#contact-link");
 contact.href = "https://t.me/boss_arme";
 document.querySelector("#contact").hidden = false;
-
-
-
