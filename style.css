@@ -20,7 +20,7 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
 .masthead { min-height: 76px; border-bottom: 1px solid var(--line); }
 .brand, .nav-link, .footer a { text-decoration: none; font-weight: 650; }
 .brand { display: inline-flex; gap: 9px; align-items: center; }
-.brand span { color: var(--accent); font-size: 1.65rem; line-height: 1; }
+.monogram { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; color: white; background: var(--accent); font-size: .73rem; font-weight: 800; letter-spacing: -.025em; }
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 23vw, 275px); gap: clamp(24px, 5vw, 65px); align-items: center; padding-block: clamp(52px, 8vw, 111px); }
 .hero h1 { font-size: clamp(2.55rem, 7.3vw, 6.35rem); letter-spacing: -.076em; line-height: .96; margin: 0; font-weight: 790; }
 .hero h1 em { color: var(--accent); font-family: Georgia, serif; font-weight: 400; letter-spacing: -.067em; }
@@ -68,3 +68,4 @@ h3 { font-size: clamp(1.45rem, 3vw, 2.4rem); line-height: 1.04; letter-spacing: 
   .contact { padding: 23px 18px; }
   .contact-links { gap: 9px; }
 }
+

@@ -33,11 +33,6 @@ const projects = [
     slug: "margo-avanesyan", category: "Персональный сайт",
     title: "Марго Аванесян",
     description: "Страница специалиста по диагностике личности. Знакомит посетителей с Марго и её работой."
-  },
-  {
-    slug: "vrezh-card", category: "Онлайн-визитка",
-    title: "Вреж Маргарян",
-    description: "Личная страница с проектами, соцсетями и контактами. Все ссылки можно открыть с телефона по одному адресу."
   }
 ];
 
@@ -73,5 +68,6 @@ document.querySelector("#more").hidden = !additional.children.length;
 const contact = document.querySelector("#contact-link");
 contact.href = "https://t.me/boss_arme";
 document.querySelector("#contact").hidden = false;
+
 
 
